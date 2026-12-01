@@ -96,6 +96,57 @@
       color: #cbd5e1;
     }
 
+    /* Bar Shortcut Blok 1-6 di Sticky Header */
+    .header-block-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-nav-btn {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .header-nav-btn:hover {
+      background-color: #334155;
+      color: #ffffff;
+      border-color: #64748b;
+    }
+
+    .header-nav-btn.is-active {
+      background-color: var(--accent-yellow);
+      color: var(--accent-yellow-text);
+      border-color: var(--accent-yellow);
+    }
+
+    .header-nav-btn.is-prompt-btn {
+      background-color: var(--accent-green);
+      color: #ffffff;
+      border-color: #10b981;
+    }
+
+    .header-nav-btn.is-prompt-btn:hover {
+      background-color: var(--accent-green-hover);
+    }
+
+    .header-nav-btn.is-prompt-btn.is-active {
+      background-color: #10b981;
+      color: #052e16;
+      border-color: #6ee7b7;
+    }
+
     /* Kontainer Utama 96% */
     .main-container {
       width: 96%;
@@ -213,7 +264,7 @@
       border-radius: var(--radius-card);
       padding: 22px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      scroll-margin-top: 96px;
+      scroll-margin-top: 128px;
     }
 
     .section-top-bar {
@@ -642,8 +693,21 @@
 
     /* Responsif & Cetak A4 */
     @media (max-width: 768px) {
+      .sticky-header {
+        padding: 10px 2%;
+      }
       .brand-title-wrap h1 {
-        font-size: 17.5px;
+        font-size: 16.5px;
+      }
+      .header-inner {
+        gap: 8px;
+      }
+      .header-block-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
       }
     }
 
@@ -687,7 +751,7 @@
 <body>
 
   <!-- Header Utama -->
-  <header class="sticky-header">
+  <header class="sticky-header" id="mainStickyHeader">
     <div class="header-inner">
       <div class="brand-block">
         <span class="badge-asas" id="headerBadge">Pak @proyek</span>
@@ -695,6 +759,15 @@
           <h1 id="headerMainTitle">PROMPT BUILDER - KOMBINASI SPEK SOAL ONLINE INTERAKTIF</h1>
         </div>
       </div>
+
+      <nav class="header-block-nav" aria-label="Shortcut Navigasi Blok">
+        <button type="button" class="header-nav-btn is-active" data-jump-block="sec-1" title="Peran guru, peruntukan tes, mapel, kelas, tahun ajaran, kurikulum, durasi, Preset Matematika">1. Identitas</button>
+        <button type="button" class="header-nav-btn" data-jump-block="sec-2" title="Total soal, Mode Gelombang/Batch, Opsi Utama 1A/1B/1C, rentang nomor, sub-opsi">2. Model &amp; Batch</button>
+        <button type="button" class="header-nav-btn" data-jump-block="sec-3" title="Bentuk soal, kisi-kisi, Override otomatis, Wording ketat, Audit 1–N, Mode Matematika">3. Kisi-Kisi</button>
+        <button type="button" class="header-nav-btn" data-jump-block="sec-4" title="Format heading ala Pak @proyek, menu Terjawab/Peta Nomor, Timer &amp; TIME LEFT">4. Menu &amp; Timer</button>
+        <button type="button" class="header-nav-btn" data-jump-block="sec-5" title="10 Palet Warna, Theme Switcher, Font, Ukuran Header, Simbol, Gambar/SVG, Format HTML">5. Desain &amp; Output</button>
+        <button type="button" class="header-nav-btn is-prompt-btn" data-jump-block="sec-6" title="Preview hasil prompt gabungan, salin ke clipboard, cetak A4">6. Hasil Prompt</button>
+      </nav>
     </div>
   </header>
 
@@ -808,6 +881,7 @@
         <button type="button" class="chip-btn" data-preset-mapel="IPS / Ilmu Pengetahuan Sosial|Kelas 8 SMP|Kurikulum Merdeka • Bab 1–3">IPS Kelas 8</button>
         <button type="button" class="chip-btn" data-preset-mapel="Matematika|Kelas 8 SMP|Kurikulum Merdeka • Bab 1–3">Matematika Kelas 8</button>
         <button type="button" class="chip-btn" data-preset-mapel="IPA|Kelas 8 SMP|Kurikulum Merdeka • Bab 1–3">IPA Kelas 8</button>
+        <button type="button" class="chip-btn" id="btnPresetMatematikaFull" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Preset Lengkap: Khusus Kisi-Kisi Matematika</button>
       </div>
 
       <div class="card-footer-bar">
@@ -1072,6 +1146,14 @@
               <span>Instruksikan Gemini AI membaca file contoh soal / bank soal rujukan yang ikut diunggah sebagai bahan pertimbangan gaya bahasa, tingkat kesukaran, struktur stimulus, dan kualitas pengecoh (tetap membuat butir soal baru tanpa menyalin mentah).</span>
             </div>
           </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkModeMatematika" />
+            <div class="option-text-wrap">
+              <strong>Mode Khusus Matematika (Aljabar, Geometri, Sudut, Kartesius, Gradien &amp; Trigonometri) <span class="suboption-tag">Presisi Hitung &amp; SVG</span></strong>
+              <span>Aktifkan aturan perancangan angka terbalik dari kunci bulat/rapi, validasi hitung langkah demi langkah (anti-salah tanda <code>+</code>/<code>-</code>), pengecoh berbasis kesalahan umum siswa, serta wajib gambar diagram Kartesius/sudut/geometri memakai <strong>inline SVG presisi</strong> (bukan URL gambar luar).</span>
+            </div>
+          </label>
         </div>
 
         <div class="field-group">
@@ -1258,6 +1340,11 @@
       <div class="field-group" style="margin-bottom: 16px;">
         <label for="inpAturanSimbol">Aturan Penulisan Simbol / Rumus</label>
         <input type="text" id="inpAturanSimbol" value="Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar" />
+        <div class="preset-chips" style="margin-top: 4px;">
+          <span style="font-size: 13px; font-weight: 700; align-self: center;">Preset Simbol:</span>
+          <button type="button" class="chip-btn" data-preset-simbol="Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar">Teks / HTML Umum</button>
+          <button type="button" class="chip-btn" data-preset-simbol="Gunakan tag HTML standar & Unicode matematika yang rapi (sup/sub pangkat & indeks, derajat °, sudut ∠, akar √, pi π, ×, ÷, ≤, ≥, ≠, serta pecahan CSS rapi); hindari sintaks LaTeX mentah ($...$ atau \\frac) yang tampil sebagai teks mentah.">Notasi Matematika HTML/Unicode Rapi</button>
+        </div>
       </div>
 
       <div class="field-group">
@@ -1268,6 +1355,7 @@
       <div class="preset-chips">
         <span style="font-size: 13.5px; font-weight: 700; align-self: center;">Preset Gambar:</span>
         <button type="button" class="chip-btn" data-preset-gambar="AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.">Izinkan Cari &amp; Hotlink IMG HREF (GitHub Pages)</button>
+        <button type="button" class="chip-btn" data-preset-gambar="KHUSUS MATEMATIKA (WAJIB INLINE SVG): Jangan gunakan URL gambar eksternal untuk diagram Kartesius, grafik garis/gradien, hubungan besar sudut pada garis sejajar/berpotongan, segitiga siku-siku trigonometri/Pythagoras, atau bangun geometri. Gambar seluruh diagram tersebut langsung memakai inline SVG presisi di HTML lengkap dengan grid, sumbu X/Y, busur sudut, huruf titik, dan ukuran angka yang 100% cocok dengan teks soal serta responsif di HP.">Diagram Inline SVG Matematika (Kartesius, Sudut, Geometri)</button>
         <button type="button" class="chip-btn" data-preset-gambar="Tidak perlu menyertakan gambar eksternal; ubah stimulus visual menjadi deskripsi teks atau tabel HTML standar.">Teks / Tabel Saja (Tanpa Gambar)</button>
       </div>
 
@@ -1563,6 +1651,7 @@
         const strictWordingIndikator = document.getElementById("chkStrictWordingIndikator").checked;
         const auditInternalKisiKisi = document.getElementById("chkAuditInternalKisiKisi").checked;
         const rujukanContohSoal = document.getElementById("chkRujukanContohSoal").checked;
+        const modeMatematika = document.getElementById("chkModeMatematika").checked;
         const catatanRujukan = document.getElementById("inpCatatanRujukan").value.trim();
 
         const paletWarna = document.getElementById("selPaletWarna").value;
@@ -1718,6 +1807,18 @@
           designLines.push("- Kontrol kenyamanan mata siswa: sertakan tombol kecil A- / A / A+ di bar atas agar siswa dapat memperbesar atau memperkecil ukuran teks soal secara langsung.");
         }
 
+        const mathLines = [];
+        if (modeMatematika) {
+          mathLines.push(
+            "ATURAN KHUSUS MATEMATIKA (PRESISI HITUNGAN, DIAGRAM SVG & ANTI-SALAH KUNCI):",
+            "- Cakupan & kedalaman SMP: susun soal Aljabar, Aritmatika, Geometri, Trigonometri dasar, hubungan besar sudut pada garis sejajar/berpotongan, koordinat Kartesius, gradien, dan persamaan garis lurus persis sesuai level serta indikator pada kisi-kisi.",
+            "- Perancangan angka terencana (anti-angka aneh): rancang koefisien, koordinat titik (x, y), ukuran sudut, dan panjang sisi secara terbalik dari kunci jawaban bulat atau pecahan sederhana yang rapi (kecuali kisi-kisi meminta desimal).",
+            "- Verifikasi hitung wajib langkah demi langkah: sebelum menetapkan kunci jawaban dan pembahasan, hitung ulang seluruh persamaan aljabar, tanda positif/negatif gradien m = (y2 - y1) / (x2 - x1), sudut berpelurus (180°) / berpenyiku (90°) / bertolak belakang / sehadap, teorema Pythagoras, serta perbandingan trigonometri secara substitusi langsung.",
+            "- Pengecoh logis: buat opsi pengecoh dari miskonsepsi umum siswa (misal salah tanda +/-, terbalik Δx/Δy pada gradien, atau tertukar sudut sehadap vs berpelurus), jangan angka acak.",
+            "- Diagram visual wajib inline SVG: setiap soal yang memuat bidang koordinat Kartesius, grafik garis/gradien, garis sejajar & besar sudut, segitiga siku-siku, atau bangun geometri WAJIB digambar menggunakan inline SVG langsung di dalam HTML dengan sumbu, grid, label huruf titik, busur sudut, dan angka yang 100% cocok dengan teks soal (max-width: 100%; height: auto)."
+          );
+        }
+
         const introCountPhrase =
           batchInfo.mode === "batch"
             ? `untuk paket total ${jumlahSoal} soal (${rentangRingkas}), yang pada SESI INI dikerjakan bertahap pada GELOMBANG ${batchInfo.step} dari ${batchInfo.totalSteps} (KHUSUS Nomor ${batchInfo.start} hingga ${batchInfo.end})`
@@ -1730,6 +1831,7 @@
           "",
           ...(batchLines.length > 0 ? [...batchLines, ""] : []),
           ...(filePriorityLines.length > 0 ? [...filePriorityLines, ""] : []),
+          ...(mathLines.length > 0 ? [...mathLines, ""] : []),
           modelSpecificBlock,
           "",
           "KETENTUAN BENTUK SOAL & KISI-KISI:",
@@ -1858,6 +1960,14 @@
         });
       });
 
+      // Preset cepat simbol / rumus
+      document.querySelectorAll(".chip-btn[data-preset-simbol]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("inpAturanSimbol").value = btn.getAttribute("data-preset-simbol");
+          updatePromptOutput();
+        });
+      });
+
       // Preset cepat mata pelajaran
       document.querySelectorAll(".chip-btn[data-preset-mapel]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1869,6 +1979,47 @@
             updatePromptOutput();
           }
         });
+      });
+
+      // Preset Lengkap 1-Klik Khusus Kisi-Kisi & Soal Matematika
+      document.getElementById("btnPresetMatematikaFull").addEventListener("click", () => {
+        const total = Math.max(5, parseInt(document.getElementById("inpJumlahSoal").value, 10) || 50);
+
+        document.getElementById("inpMapel").value = "Matematika";
+        document.getElementById("inpKelas").value = "Kelas 8 SMP";
+        document.getElementById("inpKurikulum").value = "Kurikulum Merdeka • Bilangan, Aljabar, Geometri, Sudut & Garis, Kartesius, Gradien & Trigonometri Dasar";
+
+        document.getElementById("chkModelA").checked = false;
+        document.getElementById("chkModelB").checked = false;
+        document.getElementById("chkModelC").checked = true;
+        document.getElementById("inpRangeCStart").value = "1";
+        document.getElementById("inpRangeCEnd").value = String(total);
+        syncMainModelRangeUI();
+
+        document.getElementById("subWacanaUnik").checked = true;
+        document.getElementById("subVariasiKunci").checked = true;
+        document.getElementById("subPembahasanLogis").checked = true;
+        document.getElementById("subLabelHots").checked = true;
+        document.getElementById("subStimulusData").checked = true;
+        document.getElementById("subUrlGambar").checked = false;
+
+        document.getElementById("chkOverrideKisiKisi").checked = true;
+        document.getElementById("chkStrictWordingIndikator").checked = true;
+        document.getElementById("chkAuditInternalKisiKisi").checked = true;
+        document.getElementById("chkModeMatematika").checked = true;
+
+        document.getElementById("inpAturanSimbol").value =
+          "Gunakan tag HTML standar & Unicode matematika yang rapi (sup/sub pangkat & indeks, derajat °, sudut ∠, akar √, pi π, ×, ÷, ≤, ≥, ≠, serta pecahan CSS rapi); hindari sintaks LaTeX mentah ($...$ atau \\frac) yang tampil sebagai teks mentah.";
+        document.getElementById("inpGambarIlustrasi").value =
+          "KHUSUS MATEMATIKA (WAJIB INLINE SVG): Jangan gunakan URL gambar eksternal untuk diagram Kartesius, grafik garis/gradien, hubungan besar sudut pada garis sejajar/berpotongan, segitiga siku-siku trigonometri/Pythagoras, atau bangun geometri. Gambar seluruh diagram tersebut langsung memakai inline SVG presisi di HTML lengkap dengan grid, sumbu X/Y, busur sudut, huruf titik, dan ukuran angka yang 100% cocok dengan teks soal serta responsif di HP.";
+
+        const fb1 = document.getElementById("fb-1");
+        if (fb1) {
+          fb1.textContent = "Preset Lengkap Matematika aktif: Blok 1, Blok 2 (Model 1C + Data Numerik), Blok 3 (Validasi Hitung), dan Blok 5 (Notasi HTML + Inline SVG) telah disetel.";
+          fb1.className = "feedback-inline ok";
+        }
+
+        updatePromptOutput();
       });
 
       // Tombol Cek Kelengkapan per Blok
@@ -1916,6 +2067,7 @@
             const strictOn = document.getElementById("chkStrictWordingIndikator").checked;
             const auditOn = document.getElementById("chkAuditInternalKisiKisi").checked;
             const refOn = document.getElementById("chkRujukanContohSoal").checked;
+            const mathOn = document.getElementById("chkModeMatematika").checked;
             ok =
               document.getElementById("inpBentukSoal").value.trim() !== "" &&
               document.getElementById("inpKisiKisi").value.trim() !== "";
@@ -1924,6 +2076,7 @@
             if (strictOn) modeNotes.push("Wording Ketat Indikator");
             if (auditOn) modeNotes.push("Audit Internal 1–N");
             if (refOn) modeNotes.push("Rujukan Contoh Soal");
+            if (mathOn) modeNotes.push("Mode Matematika SVG");
             msg = ok
               ? `Blok 3 valid: Bentuk soal dan acuan kisi-kisi siap${modeNotes.length ? ` (${modeNotes.join(" • ")})` : ""}.`
               : "Blok 3 belum lengkap: Lengkapi bentuk soal dan ringkasan kisi-kisi.";
@@ -1984,14 +2137,53 @@
         fb6.className = "feedback-inline ok";
       });
 
+      function scrollToSection(sectionId) {
+        const target = document.getElementById(sectionId);
+        if (!target) return;
+        const headerEl = document.getElementById("mainStickyHeader");
+        const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 96;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      }
+
+      // Shortcut navigasi per blok di sticky header
+      const headerNavButtons = Array.from(document.querySelectorAll(".header-nav-btn[data-jump-block]"));
+      headerNavButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-jump-block");
+          if (targetId === "sec-6") {
+            updatePromptOutput();
+          }
+          scrollToSection(targetId);
+        });
+      });
+
+      function updateActiveHeaderBlock() {
+        const headerEl = document.getElementById("mainStickyHeader");
+        const offset = (headerEl ? headerEl.getBoundingClientRect().height : 96) + 32;
+        const sectionIds = ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5", "sec-6"];
+        let activeId = "sec-1";
+
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= offset) {
+            activeId = id;
+          }
+        });
+
+        headerNavButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute("data-jump-block") === activeId;
+          btn.classList.toggle("is-active", isMatch);
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveHeaderBlock, { passive: true });
+
       // Tombol shortcut PROMPT di sebelah Cek Kelengkapan -> lompat ke preview prompt
       document.querySelectorAll("[data-jump-prompt]").forEach((btn) => {
         btn.addEventListener("click", () => {
           updatePromptOutput();
-          const sec6 = document.getElementById("sec-6");
-          if (sec6) {
-            sec6.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
+          scrollToSection("sec-6");
         });
       });
 
@@ -2037,6 +2229,7 @@
         document.getElementById("chkStrictWordingIndikator").checked = true;
         document.getElementById("chkAuditInternalKisiKisi").checked = true;
         document.getElementById("chkRujukanContohSoal").checked = true;
+        document.getElementById("chkModeMatematika").checked = false;
         document.getElementById("inpCatatanRujukan").value = "Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.";
         document.getElementById("inpHeadingStandar").value = "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi";
         document.getElementById("inpMenuStandar").value = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang, dan tombol hijau Selesai & Koreksi Semua";
