@@ -2323,10 +2323,37 @@
           </label>
         </div>
 
-        <div class="field-group">
-          <label for="inpSeoSnippets">Snippet Kode Google Analytics (GA4), Google AdSense, Verifikasi GSC, dll. (Opsional)</label>
-          <textarea id="inpSeoSnippets" rows="4" placeholder="Tempelkan kode Google Analytics (gtag.js), Google AdSense, meta tag google-site-verification (GSC), atau kode pelacakan lain di sini agar otomatis dibawa ke file HTML hasil generate (kosongkan jika belum ada)..."></textarea>
+        <div class="field-group" style="margin-bottom: 10px;">
+          <label for="inpPublishBaseUrl">Target URL / Domain Publikasi Aktif (Antisipasi Pindah Domain di Masa Depan)</label>
+          <input
+            type="text"
+            id="inpPublishBaseUrl"
+            value="https://latihanonline.github.io/"
+            placeholder="Misal: https://latihanonline.github.io/ atau https://domain-baru.id/"
+          />
         </div>
+
+        <div class="field-group" style="margin-bottom: 8px;">
+          <label for="inpSeoSnippets">Snippet Kode Google Tag Manager (<code>GTM-5NQQMSNN</code>), AdSense, Verifikasi GSC, dll.</label>
+          <textarea id="inpSeoSnippets" rows="11" placeholder="Tempelkan kode Google Tag Manager (GTM-5NQQMSNN), Google AdSense, atau meta tag GSC di sini...">&lt;!-- Google Tag Manager --&gt;
+&lt;script&gt;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5NQQMSNN');&lt;/script&gt;
+&lt;!-- End Google Tag Manager --&gt;
+
+&lt;!-- Google Tag Manager (noscript) --&gt;
+&lt;noscript&gt;&lt;iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5NQQMSNN"
+height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&lt;/noscript&gt;
+&lt;!-- End Google Tag Manager (noscript) --&gt;</textarea>
+        </div>
+        <div class="preset-chips" style="margin-top: 0; margin-bottom: 8px;">
+          <button type="button" class="chip-btn" id="btnPresetGtmOfficial">Pasang Snippet Resmi GTM-5NQQMSNN (Default)</button>
+        </div>
+        <p class="small-note" style="margin: 0;">
+          Setelan <code>GTM-5NQQMSNN</code> (<code>&lt;script&gt;</code> di paling atas <code>&lt;head&gt;</code> &amp; <code>&lt;noscript&gt;</code> tepat setelah <code>&lt;body&gt;</code>) saat ini disiapkan untuk publikasi di <code>https://latihanonline.github.io/</code> (tanpa menempelkan <code>G-V3Y5RPJ0MW</code> terpisah maupun <code>GTM-TWWF5NWM</code> / <code>GTM-XXXXXXX</code>). <strong>Antisipasi URL lain di masa depan:</strong> seluruh skrip kuis memakai deteksi domain otomatis (<code>location.hostname</code> &amp; <code>location.pathname</code>) agar tetap jalan di domain mana saja; bila kelak pindah/menambah URL baru, cukup ubah kolom <em>Target URL</em> di atas dan daftarkan domain baru di GTM/GA4 (atau ganti snippet kontainer GTM di kolom ini).
+        </p>
       </div>
 
       <div class="suboptions-panel" id="questionsObfuscationPanel">
@@ -2672,6 +2699,7 @@
         const autoJsonLd = document.getElementById("chkAutoJsonLd").checked;
         const autoMetaTags = document.getElementById("chkAutoMetaTags").checked;
         const googlebotCrawlable = document.getElementById("chkGooglebotCrawlable").checked;
+        const publishBaseUrl = document.getElementById("inpPublishBaseUrl").value.trim();
         const seoSnippets = document.getElementById("inpSeoSnippets").value.trim();
         const obfuscateQuestions = document.getElementById("chkObfuscateQuestions").checked;
         const obfuscateScope = document.getElementById("selObfuscateScope").value;
@@ -2930,12 +2958,12 @@
                 `- ATURAN TERPADU AFFILIATE SHOPEE & VARIABEL afclick PER HALAMAN (${shopeeAffiliateUrl}):`,
                 `  * Simpan URL affiliate pada satu konstanta JS: const SHOPEE_AFFILIATE_URL = "${shopeeAffiliateUrl}";`,
                 "  * Buat key localStorage unik khusus untuk halaman paket soal itu agar variabel afclick TIDAK PERNAH bercampur dengan halaman paket soal lainnya di domain yang sama: const AF_PAGE_KEY = 'afclick_' + encodeURIComponent(location.pathname + location.search); (baca saat muat: let afclick = localStorage.getItem(AF_PAGE_KEY) === '1' ? 1 : 0;).",
-                "  * Buat satu fungsi pembantu terpusat, misalnya triggerShopeeAffiliateOnce(): jika afclick !== 1, buka SHOPEE_AFFILIATE_URL di tab baru (target='_blank' / window.open(SHOPEE_AFFILIATE_URL, '_blank', 'noopener,noreferrer')) agar halaman kuis & pembahasan tetap terbuka, lalu SEGERA simpan localStorage.setItem(AF_PAGE_KEY, '1'); afclick = 1; dan nonaktifkan/bersihkan seluruh pemicu tautan Shopee di halaman ini supaya klik berikutnya TIDAK lagi membuka Shopee.",
+                "  * Buat satu fungsi pembantu terpusat, misalnya triggerShopeeAffiliateOnce(triggerSource, skipWindowOpen = false): jika afclick !== 1, kirim event pelacakan ke Google Tag Manager terlebih dahulu lewat window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'shopee_affiliate_click', trigger_source: triggerSource, affiliate_url: SHOPEE_AFFILIATE_URL, page_host: location.hostname, page_path: location.pathname, page_url: location.origin + location.pathname }); lalu buka SHOPEE_AFFILIATE_URL di tab baru jika !skipWindowOpen (window.open(SHOPEE_AFFILIATE_URL, '_blank', 'noopener,noreferrer')) agar halaman kuis & pembahasan tetap terbuka, kemudian SEGERA simpan localStorage.setItem(AF_PAGE_KEY, '1'); afclick = 1; dan nonaktifkan/bersihkan seluruh pemicu tautan Shopee di halaman ini supaya klik berikutnya TIDAK lagi membuka Shopee (penggunaan location.hostname & location.pathname menjaga pelacakan tetap portabel di https://latihanonline.github.io/ maupun URL/domain lain di masa depan).",
                 "  * DAFTAR PEMICU TAB BARU SHOPEE (HANYA JIKA afclick != 1):",
-                "    1) Tombol angka progress pengerjaan (mis. '0/50' atau '4/50'): jika diklik dan afclick != 1, buka tab baru ke SHOPEE_AFFILIATE_URL dan set afclick = 1.",
-                "    2) Tulisan 'WAKTU' pada movable timer (menggantikan 'TIME LEFT'): jadikan kata 'WAKTU' dapat diklik (tanpa mengganggu fungsi drag geser timer maupun tombol Jeda/Lanjut/Off); jika kata 'WAKTU' diklik dan afclick != 1, buka tab baru ke SHOPEE_AFFILIATE_URL dan set afclick = 1.",
-                "    3) Kotak 'Rekapitulasi Hasil Latihan' (kartu display skor akhir / Benar Penuh / Kurang Tepat / Salah/Kosong): jika diklik di bagian mana pun dari kotak Rekapitulasi tersebut dan afclick != 1, buka tab baru ke SHOPEE_AFFILIATE_URL dan set afclick = 1.",
-                "    4) Tombol 'Reset Semua Jawaban' saat angka timer masih utuh belum berkurang waktunya (remainingSeconds === INITIAL_DURATION_SECONDS): jika diklik saat waktu belum berkurang dan afclick != 1, buka tab baru ke SHOPEE_AFFILIATE_URL dan set afclick = 1 (jika waktu sudah berkurang atau afclick == 1, jalankan reset normal saja tanpa membuka Shopee)."
+                "    1) Tombol angka progress pengerjaan (mis. '0/50' atau '4/50'): jika diklik dan afclick != 1, panggil triggerShopeeAffiliateOnce('tombol_progress') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1.",
+                "    2) Tulisan 'WAKTU' pada movable timer (menggantikan 'TIME LEFT'): jadikan kata 'WAKTU' dapat diklik (tanpa mengganggu fungsi drag geser timer maupun tombol Jeda/Lanjut/Off); jika kata 'WAKTU' diklik dan afclick != 1, panggil triggerShopeeAffiliateOnce('label_waktu') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1.",
+                "    3) Kotak 'Rekapitulasi Hasil Latihan' (kartu display skor akhir / Benar Penuh / Kurang Tepat / Salah/Kosong): jika diklik di bagian mana pun dari kotak Rekapitulasi tersebut dan afclick != 1, panggil triggerShopeeAffiliateOnce('kotak_rekapitulasi') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1.",
+                "    4) Tombol 'Reset Semua Jawaban' saat angka timer masih utuh belum berkurang waktunya (remainingSeconds === INITIAL_DURATION_SECONDS): jika diklik saat waktu belum berkurang dan afclick != 1, panggil triggerShopeeAffiliateOnce('reset_timer_utuh') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1 (jika waktu sudah berkurang atau afclick == 1, jalankan reset normal saja tanpa membuka Shopee)."
               ]
             : []),
           ...(tombolCekPerSoal
@@ -2946,13 +2974,13 @@
                   ? [
                       "  * Saat tombol 'CEK' pada Soal Nomor X diklik dan nomor X BELUM dijawab:",
                       "    - Tampilkan pesan 'Silakan pilih atau lengkapi jawaban Soal X terlebih dahulu.' dengan efek BERKEDIP (CSS @keyframes blinkAlert / animasi kedip yang jelas namun tetap terbaca) agar user paham mekanismenya harus berusaha menjawab dahulu (isChecked tetap false dan jangan membocorkan kunci).",
-                      "    - JIKA afclick != 1: BUKA TAB BARU ke SHOPEE_AFFILIATE_URL (target='_blank' rel='noopener noreferrer') dan set afclick = 1 di localStorage halaman ini (setelah afclick == 1, klik CEK saat belum menjawab hanya menampilkan teks berkedip tanpa membuka Shopee).",
+                      "    - JIKA afclick != 1: panggil triggerShopeeAffiliateOnce('cek_belum_jawab') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1 di localStorage halaman ini (setelah afclick == 1, klik CEK saat belum menjawab hanya menampilkan teks berkedip tanpa membuka Shopee).",
                       "  * Saat tombol 'CEK' pada Soal Nomor X diklik dan sudah dijawab (isChecked === false):",
                       "    - Langsung set isChecked = true untuk soal nomor X, tampilkan status Benar hijau / Salah atau Kurang Tepat merah, kunci jawaban, serta pembahasan lengkap + analisis opsi lainnya tepat di bawah soal nomor X, lalu perbarui warna status nomor X di kotak Peta dan hitungan skor berjalan (tanpa mengoreksi soal lain dan tanpa menghentikan timer).",
-                      `    - Jika afclick != 1: ubah tombol 'CEK' pada soal nomor X tersebut menjadi tombol/tautan eksternal <a href="${shopeeAffiliateUrl}" target="_blank" rel="noopener noreferrer"> agar halaman pembahasan tetap terbuka di tab asal saat diklik; ketika user mengeklik tautan tersebut, simpan afclick = 1 di localStorage halaman ini lalu seketika nonaktifkan seluruh tombol 'CEK' yang berstatus isChecked = true (hapus tautan eksternal Shopee, beri disabled / aria-disabled='true' / pointer-events: none) sehingga diklik lagi tidak merespon.`,
+                      `    - Jika afclick != 1: ubah tombol 'CEK' pada soal nomor X tersebut menjadi tombol/tautan eksternal <a href="${shopeeAffiliateUrl}" target="_blank" rel="noopener noreferrer"> agar halaman pembahasan tetap terbuka di tab asal saat diklik; ketika user mengeklik tautan tersebut, panggil triggerShopeeAffiliateOnce('cek_tautan_setelah_bahas', true) untuk mengirim event dataLayer dan menyimpan afclick = 1 di localStorage halaman ini lalu seketika nonaktifkan seluruh tombol 'CEK' yang berstatus isChecked = true (hapus tautan eksternal Shopee, beri disabled / aria-disabled='true' / pointer-events: none) sehingga diklik lagi tidak merespon.`,
                       "    - Jika afclick == 1: tombol 'CEK' TIDAK LAGI menjadi tautan eksternal Shopee — pada soal yang sudah isChecked = true tombol tidak merespon sama sekali jika diklik, sedangkan pada soal baru yang belum dicek klik pertama hanya membuka pembahasan (isChecked = true) lalu tombolnya langsung nonaktif.",
                       "  * Klik pada Kotak Pembahasan / Analisis Opsi setelah klik 'CEK':",
-                      "    - Apabila user mengeklik bagian mana saja di dalam kotak Pembahasan / Analisis Opsi/Pernyataan Lainnya pada soal yang sudah di-'CEK' dan afclick != 1: buka tab baru ke SHOPEE_AFFILIATE_URL dan set afclick = 1 di localStorage halaman ini (setelah afclick == 1, kotak pembahasan tidak lagi membuka Shopee saat diklik agar nyaman dibaca/disalin)."
+                      "    - Apabila user mengeklik bagian mana saja di dalam kotak Pembahasan / Analisis Opsi/Pernyataan Lainnya pada soal yang sudah di-'CEK' dan afclick != 1: panggil triggerShopeeAffiliateOnce('kotak_pembahasan') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1 di localStorage halaman ini (setelah afclick == 1, kotak pembahasan tidak lagi membuka Shopee saat diklik agar nyaman dibaca/disalin)."
                     ]
                   : [
                       "  * Saat tombol 'CEK' pada Soal Nomor X diklik dan nomor X BELUM dijawab: tampilkan pesan berkedip (blinking) 'Silakan pilih atau lengkapi jawaban Soal X terlebih dahulu.' tanpa membocorkan kunci (isChecked tetap false).",
@@ -3064,10 +3092,17 @@
             : []),
           "- Bentuklah menjadi aplikasi web kuis interaktif latihan online yang sudah memiliki pencocokan jawaban dan penjelasan/pembahasan.",
           "- Cek ulang semua kunci jawaban sebelum menampilkan hasil agar tidak ada kunci yang keliru atau dikritik siswa sebagai jawaban ngawur.",
-          ...(autoJsonLd || autoMetaTags || googlebotCrawlable || seoSnippets
+          ...(autoJsonLd || autoMetaTags || googlebotCrawlable || seoSnippets || publishBaseUrl
             ? [
                 "",
                 "SEO OTOMATIS, CRAWLABLE GOOGLEBOT & KODE PELACAKAN / VERIFIKASI:",
+                ...(publishBaseUrl
+                  ? [
+                      `- Target URL Publikasi & Portabilitas Multi-Domain: halaman ini dipublikasikan pada base URL ${publishBaseUrl} (misalnya https://latihanonline.github.io/). Gunakan URL ini secara rapi hanya pada metadata canonical/OpenGraph (<link rel="canonical"> / og:url) bila perlu, dan DILARANG meng-hardcode nama domain ke dalam logika JavaScript (AF_PAGE_KEY, dataLayer.push, navigasi, atau tombol G wajib memakai location.hostname / location.pathname / path relatif agar file HTML 100% portabel jika kelak dipindahkan atau diduplikasi ke URL/domain lain).`
+                    ]
+                  : [
+                      "- Portabilitas Multi-Domain: DILARANG meng-hardcode nama domain di dalam logika JavaScript (gunakan location.hostname, location.pathname, dan path aset relatif agar kode jalan di GitHub Pages maupun domain lain)."
+                    ]),
                 ...(autoMetaTags
                   ? [
                       `- Auto Meta Tags SEO: wajib sertakan di dalam <head> tag <title> yang deskriptif, <meta name="description"> ringkas & relevan (${mapel}, ${kelas}, ${peruntukan}), <meta name="keywords">, <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">, OpenGraph (og:title, og:description, og:type="website", og:locale="id_ID"), serta Twitter Card (twitter:card, twitter:title, twitter:description) yang terisi otomatis sesuai identitas soal.`
@@ -3085,8 +3120,11 @@
                   : []),
                 ...(seoSnippets
                   ? [
-                      "- SNIPPET KODE GOOGLE ANALYTICS / ADSENSE / GSC VERIFICATION (WAJIB DISERTAKAN UTUH):",
-                      "  * Tempelkan seluruh potongan kode berikut PERSIS APA ADANYA (verbatim tanpa mengubah ID pengukuran, kode publisher AdSense, atau token verifikasi GSC) ke dalam bagian <head> (atau posisi resmi sesuai standar masing-masing tag) pada file HTML hasil generate:",
+                      `- SNIPPET KODE GOOGLE TAG MANAGER (GTM) / ANALYTICS / ADSENSE / GSC VERIFICATION (WAJIB DISERTAKAN UTUH${publishBaseUrl ? ` — TARGET: ${publishBaseUrl}` : ""}):`,
+                      "  * Tempelkan seluruh potongan kode berikut PERSIS APA ADANYA (verbatim tanpa mengubah ID GTM, publisher AdSense, atau token verifikasi GSC) dengan penempatan resmi:",
+                      "    - Bagian script Google Tag Manager (<!-- Google Tag Manager --> ... <!-- End Google Tag Manager -->) WAJIB ditempatkan SEDEKAT MUNGKIN ke bagian paling atas di dalam <head> (segera setelah <meta charset> / <meta name=\"viewport\">).",
+                      "    - Bagian noscript Google Tag Manager (<!-- Google Tag Manager (noscript) --> ... <!-- End Google Tag Manager (noscript) -->) WAJIB ditempatkan TEPAT SETELAH tag pembuka <body>.",
+                      "    - DILARANG menempelkan tag gtag.js terpisah (seperti G-V3Y5RPJ0MW) di HTML maupun menyertakan ID GTM lain/placeholder (seperti GTM-TWWF5NWM atau GTM-XXXXXXX) di luar kontainer GTM resmi pada snippet di bawah ini (cukup satu set snippet aktif, lalu jika kelak pindah domain cukup ubah snippet atau tambah domain di kontainer GTM/GA4 terkait).",
                       "--- AWAL SNIPPET KODE USER ---",
                       seoSnippets,
                       "--- AKHIR SNIPPET KODE USER ---"
@@ -3185,6 +3223,21 @@
       const OLD_DEFAULT_TIMER_STANDAR = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
       const DEFAULT_SHOPEE_AFFILIATE_URL = "https://s.shopee.co.id/9V3UsVX00O";
       const DEFAULT_ASSET_DOMAIN_PATH = "/assets/";
+      const DEFAULT_PUBLISH_BASE_URL = "https://latihanonline.github.io/";
+      const DEFAULT_SEO_SNIPPETS = [
+        "<!-- Google Tag Manager -->",
+        `<${"script"}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':`,
+        "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],",
+        "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=",
+        "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);",
+        `})(window,document,'script','dataLayer','GTM-5NQQMSNN');</${"script"}>`,
+        "<!-- End Google Tag Manager -->",
+        "",
+        "<!-- Google Tag Manager (noscript) -->",
+        `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5NQQMSNN"`,
+        `height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`,
+        "<!-- End Google Tag Manager (noscript) -->"
+      ].join("\n");
       let isRestoringFormState = true;
 
       function getPersistableFormFields() {
@@ -3194,7 +3247,7 @@
       }
 
       function saveFormStateToStorage() {
-        const snapshot = {};
+        const snapshot = { _seoGtmOfficialV1: true };
         getPersistableFormFields().forEach((el) => {
           snapshot[el.id] = el.type === "checkbox" ? Boolean(el.checked) : el.value;
         });
@@ -3248,6 +3301,12 @@
               el.value = DEFAULT_MENU_STANDAR;
             } else if (el.id === "inpTimerStandar" && strVal.trim() === OLD_DEFAULT_TIMER_STANDAR) {
               el.value = DEFAULT_TIMER_STANDAR;
+            } else if (
+              el.id === "inpSeoSnippets" &&
+              ((strVal.trim() === "" && !savedState._seoGtmOfficialV1) ||
+                /GTM-TWWF5NWM|GTM-XXXXXXX/i.test(strVal))
+            ) {
+              el.value = DEFAULT_SEO_SNIPPETS;
             } else {
               el.value = strVal;
             }
@@ -3334,6 +3393,14 @@
           updatePromptOutput();
         });
       });
+
+      const btnPresetGtmOfficial = document.getElementById("btnPresetGtmOfficial");
+      if (btnPresetGtmOfficial) {
+        btnPresetGtmOfficial.addEventListener("click", () => {
+          document.getElementById("inpSeoSnippets").value = DEFAULT_SEO_SNIPPETS;
+          updatePromptOutput();
+        });
+      }
 
       // Pasang listener real-time pada semua input/select/textarea/checkbox
       document.querySelectorAll("input, select, textarea").forEach((el) => {
@@ -3548,7 +3615,9 @@
             if (document.getElementById("chkAutoJsonLd").checked) seoNotes.push("Auto JSON-LD");
             if (document.getElementById("chkAutoMetaTags").checked) seoNotes.push("Auto Meta Tags");
             if (document.getElementById("chkGooglebotCrawlable").checked) seoNotes.push("Googlebot Crawlable");
-            if (document.getElementById("inpSeoSnippets").value.trim() !== "") seoNotes.push("Snippet GA/AdSense/GSC");
+            const pubBaseVal = document.getElementById("inpPublishBaseUrl").value.trim();
+            if (pubBaseVal) seoNotes.push(`Target: ${pubBaseVal}`);
+            if (document.getElementById("inpSeoSnippets").value.trim() !== "") seoNotes.push("Snippet GTM/GA/AdSense/GSC");
             if (document.getElementById("chkSvgMitigasiStrict").checked) seoNotes.push("Mitigasi SVG + Aset Lokal");
             if (document.getElementById("chkObfuscateQuestions").checked) {
               const scopeTxt =
@@ -3745,7 +3814,8 @@
           document.getElementById("chkAutoJsonLd").checked = true;
           document.getElementById("chkAutoMetaTags").checked = true;
           document.getElementById("chkGooglebotCrawlable").checked = true;
-          document.getElementById("inpSeoSnippets").value = "";
+          document.getElementById("inpPublishBaseUrl").value = DEFAULT_PUBLISH_BASE_URL;
+          document.getElementById("inpSeoSnippets").value = DEFAULT_SEO_SNIPPETS;
           document.getElementById("chkObfuscateQuestions").checked = true;
           document.getElementById("selObfuscateScope").selectedIndex = 0;
 
