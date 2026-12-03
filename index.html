@@ -2292,6 +2292,70 @@
         </div>
       </div>
 
+      <div class="suboptions-panel" id="ghRawImagesPanel">
+        <div class="block-sub-heading">
+          <span>Supply File Gambar Bernomor ke GitHub Repo (<code>raw.githubusercontent.com</code>) &amp; Modal Zoom</span>
+        </div>
+
+        <div class="vertical-options" style="margin-bottom: 12px;">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkGhRawImages" checked />
+            <div class="option-text-wrap">
+              <strong>Gunakan Path Gambar Bernomor GitHub Raw di <code>QUESTIONS[].stimulus</code> <span class="suboption-tag">1.png, 2.png sesuai Nomor Soal</span></strong>
+              <span>Menginstruksikan Gemini AI menyematkan tag <code>&lt;img data-zoomable='true' src='https://raw.githubusercontent.com/...'&gt;</code> di awal <code>stimulus</code> khusus untuk nomor soal yang memiliki lampiran gambar pada materi referensi (nama file gambar <code>1.png</code>, <code>2.png</code>, dst. sesuai nomor soal, di dalam folder paket soal berisi <code>index.html</code>).</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-grid-3" style="margin-bottom: 10px;">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpGhUser">Akun GitHub</label>
+            <input type="text" id="inpGhUser" value="latihanonline" placeholder="latihanonline" />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpGhRepo">Nama Repo GitHub</label>
+            <input type="text" id="inpGhRepo" value="kelas6" placeholder="kelas6" />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpGhBranch">Branch / Ref GitHub</label>
+            <input type="text" id="inpGhBranch" value="refs/heads/main" placeholder="refs/heads/main" />
+          </div>
+        </div>
+
+        <div class="form-grid-3" style="margin-bottom: 10px;">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpGhSubfolder">Subfolder Materi di Repo</label>
+            <input type="text" id="inpGhSubfolder" value="TRYOUT-TKA-SD/2027/IPAS" placeholder="TRYOUT-TKA-SD/2027/IPAS" />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpGhFolderSlug">Subfolder Nama File (Tanpa Ekstensi)</label>
+            <input type="text" id="inpGhFolderSlug" value="SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203" placeholder="SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203" />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpGhImgExt">Ekstensi Gambar</label>
+            <input type="text" id="inpGhImgExt" value="png" placeholder="png" />
+          </div>
+        </div>
+
+        <div class="callout-box" id="ghRawUrlPreview" style="margin-top: 0; margin-bottom: 12px; word-break: break-all;">
+          <strong>Preview URL Soal No. 1:</strong>
+          <code>https://raw.githubusercontent.com/latihanonline/kelas6/refs/heads/main/TRYOUT-TKA-SD/2027/IPAS/SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203/1.png</code>
+          <br />
+          <strong>Nama File Output HTML Wajib (Forced):</strong>
+          <code>SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203.html</code>
+        </div>
+
+        <div class="vertical-options">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkImgZoomModal" checked />
+            <div class="option-text-wrap">
+              <strong>Sertakan Modal Zoom Gambar Interaktif (Cubit 2 Jari, Geser, Double-Tap &amp; Badge Ketuk Perbesar) <span class="suboption-tag">Mobile &amp; Desktop Friendly</span></strong>
+              <span>Wajibkan Gemini AI menambahkan widget <code>#imgZoomModal</code> beserta script zoom/pinch/pan dan label <em>"🔍 Ketuk gambarnya : perbesar"</em> tepat sebelum <code>&lt;/body&gt;</code> agar semua gambar soal (<code>data-zoomable='true'</code>) nyaman diperbesar di layar HP.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
       <div class="suboptions-panel" id="seoTrackingPanel">
         <div class="block-sub-heading">
           <span>SEO Otomatis, Crawlable Googlebot &amp; Snippet Kode (Analytics / AdSense / GSC)</span>
@@ -2679,6 +2743,14 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const gambarIlustrasi = document.getElementById("inpGambarIlustrasi").value.trim();
         const svgMitigasiStrict = document.getElementById("chkSvgMitigasiStrict").checked;
         const assetDomainPathRaw = document.getElementById("inpAssetDomainPath").value.trim();
+        const ghRawImages = document.getElementById("chkGhRawImages").checked;
+        const ghUser = document.getElementById("inpGhUser").value.trim();
+        const ghRepo = document.getElementById("inpGhRepo").value.trim();
+        const ghBranch = document.getElementById("inpGhBranch").value.trim();
+        const ghSubfolder = document.getElementById("inpGhSubfolder").value.trim();
+        const ghFolderSlug = document.getElementById("inpGhFolderSlug").value.trim();
+        const ghImgExt = document.getElementById("inpGhImgExt").value.trim();
+        const imgZoomModal = document.getElementById("chkImgZoomModal").checked;
         const overrideKisiKisi = document.getElementById("chkOverrideKisiKisi").checked;
         const strictWordingIndikator = document.getElementById("chkStrictWordingIndikator").checked;
         const auditInternalKisiKisi = document.getElementById("chkAuditInternalKisiKisi").checked;
@@ -3090,6 +3162,154 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 ];
               })()
             : []),
+          ...(ghRawImages
+            ? (() => {
+                const { baseUrl, cleanExt, cleanSlug, forcedHtmlFilename } = getGhRawParts({
+                  ghUser,
+                  ghRepo,
+                  ghBranch,
+                  ghSubfolder,
+                  ghFolderSlug,
+                  ghImgExt
+                });
+                const sampleImgUrl1 = `${baseUrl}/1.${cleanExt}`;
+                const sampleImgTag1 = `<img data-zoomable='true' style='width:100%;max-width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in;margin:8px 0 12px 0;' src='${sampleImgUrl1}' alt='Ilustrasi Soal 1'>`;
+                return [
+                  "",
+                  "ATURAN SUPPLY GAMBAR BERNOMOR KE GITHUB REPO (WAJIB DIIKUTI JIKA SOAL REFERENSI MEMILIKI GAMBAR):",
+                  `- NAMA FILE OUTPUT WAJIB (FORCED): File HTML hasil kerjamu WAJIB diberi nama PERSIS "${forcedHtmlFilename}" (diambil persis dari isian Subfolder Nama File tanpa ekstensi + ".html", JANGAN diubah menjadi nama lain). Penulis/pengelola nanti akan mengunggah file "${forcedHtmlFilename}" tersebut ke GitHub dengan membuat subfolder "${cleanSlug}/" dan me-rename-nya di server menjadi index.html, sekaligus mengunggah seluruh gambar bernomor (1.${cleanExt}, 2.${cleanExt}, dst.) ke folder yang sama.`,
+                  `- Struktur target GitHub Raw untuk paket soal ini: Akun GitHub="${ghUser || DEFAULT_GH_USER}", Repo="${ghRepo || DEFAULT_GH_REPO}", Branch="${ghBranch || DEFAULT_GH_BRANCH}", Subfolder Materi="${ghSubfolder || DEFAULT_GH_SUBFOLDER}", Subfolder Paket Soal="${cleanSlug}", Nama File HTML Output="${forcedHtmlFilename}", Ekstensi Gambar="${cleanExt}".`,
+                  `- Basis URL Raw Gambar: ${baseUrl}/{NOMOR_SOAL}.${cleanExt}`,
+                  "- KETENTUAN PENULISAN DI DALAM ARRAY QUESTIONS:",
+                  `  1. Untuk SETIAP soal bernomor urut N yang pada file referensi / lampiran materinya memang memiliki atau membutuhkan gambar soal, WAJIB pasang tag <img ...> di bagian awal properti "stimulus" pada objek soal id: N di dalam array QUESTIONS dengan URL exact: ${baseUrl}/{N}.${cleanExt}`,
+                  `  2. Gunakan format tag & style persis seperti ini di properti "stimulus" (contoh untuk Soal id: 1):`,
+                  `     "stimulus": "${sampleImgTag1} ..."`,
+                  "  3. Nomor file gambar WAJIB cocok 1-lawan-1 dengan nomor id soal pada materi referensi (jika soal nomor 1 bergambar -> 1." + cleanExt + ", jika soal nomor 2 hanya teks tanpa gambar -> JANGAN sisipkan <img> pada soal nomor 2, jika soal nomor 5 bergambar -> 5." + cleanExt + ").",
+                  "  4. Untuk soal yang sudah disuplai gambar GitHub Raw ini, JANGAN menggantinya dengan ilustrasi SVG karangan sendiri. Pastikan renderQuestions() merender properti stimulus sebagai HTML sehingga tag <img> tampil utuh dan responsif."
+                ];
+              })()
+            : []),
+          ...(imgZoomModal
+            ? [
+                "",
+                "WIDGET MODAL ZOOM GAMBAR INTERAKTIF (WAJIB DISISIPKAN 1 KALI TEPAT SEBELUM </body>):",
+                "- Untuk memastikan semua gambar soal (baik dari GitHub Raw PNG maupun gambar lainnya dengan data-zoomable='true') mudah dilihat detailnya di layar HP maupun desktop, tambahkan kode HTML + inline CSS + script Modal Zoom Interaktif berikut tepat sebelum tag penutup </body> (dengan fitur ketuk untuk perbesar, cubit 2 jari/pinch zoom, geser 1 jari saat di-zoom, double-tap reset/zoom, wheel zoom desktop, dan badge '🔍 Ketuk gambarnya : perbesar'):",
+                "--- AWAL KODE MODAL ZOOM GAMBAR ---",
+                '<div id="imgZoomModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,.92);backdrop-filter:blur(6px);flex-direction:column;align-items:center;justify-content:center;padding:12px;">',
+                '  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;max-width:960px;margin-bottom:8px;color:#fff;font-family:sans-serif;font-size:13px;gap:8px;flex-wrap:wrap;">',
+                '    <span id="zoomLevelBadge" style="background:rgba(255,255,255,.14);padding:5px 10px;border-radius:999px;">Zoom: 100%</span>',
+                '    <div style="display:flex;gap:6px;flex-wrap:wrap;">',
+                '      <button type="button" id="zoomOutBtn" style="border:none;background:#1e293b;color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:700;">－</button>',
+                '      <button type="button" id="zoomResetBtn" style="border:none;background:#1e293b;color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:700;">100%</button>',
+                '      <button type="button" id="zoomInBtn" style="border:none;background:#1e293b;color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:700;">＋</button>',
+                '      <button type="button" id="closeZoomBtn" style="border:none;background:#dc2626;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:700;">✕ Tutup</button>',
+                "    </div>",
+                "  </div>",
+                '  <div id="zoomViewport" style="position:relative;width:100%;max-width:960px;height:78vh;overflow:hidden;border-radius:14px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;touch-action:none;">',
+                '    <img id="zoomedImg" src="" alt="Zoom gambar soal" style="max-width:95%;max-height:75vh;object-fit:contain;transform-origin:center center;transition:transform .08s ease-out;user-select:none;-webkit-user-drag:none;border-radius:8px;background:#fff;">',
+                "  </div>",
+                '  <div style="margin-top:8px;color:#cbd5e1;font-size:12px;font-family:sans-serif;text-align:center;">Cubit 2 jari untuk zoom • Geser 1 jari untuk menggeser • Ketuk luar gambar untuk menutup</div>',
+                "</div>",
+                `<${"script"}>`,
+                "(function(){",
+                '  var modal = document.getElementById("imgZoomModal");',
+                '  var viewport = document.getElementById("zoomViewport");',
+                '  var zoomedImg = document.getElementById("zoomedImg");',
+                '  var badge = document.getElementById("zoomLevelBadge");',
+                '  var scale = 1, tx = 0, ty = 0;',
+                "  var startDist = 0, startScale = 1;",
+                "  var dragging = false, startX = 0, startY = 0, lastTap = 0;",
+                "  function applyTransform(){",
+                '    zoomedImg.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";',
+                '    badge.textContent = "Zoom: " + Math.round(scale * 100) + "%";',
+                "  }",
+                "  function resetZoom(){ scale = 1; tx = 0; ty = 0; applyTransform(); }",
+                "  function openZoom(src, alt){",
+                '    zoomedImg.src = src; zoomedImg.alt = alt || "Gambar soal";',
+                '    resetZoom(); modal.style.display = "flex"; document.body.style.overflow = "hidden";',
+                "  }",
+                '  function closeZoom(){ modal.style.display = "none"; document.body.style.overflow = ""; }',
+                '  function isZoomableImg(img){',
+                '    if (!img || img.tagName !== "IMG") return false;',
+                '    if (img.closest && img.closest("#imgZoomModal")) return false;',
+                '    if (img.dataset && img.dataset.zoomable === "true") return true;',
+                '    return (img.offsetWidth >= 60 || img.naturalWidth >= 60);',
+                "  }",
+                "  function decorateQuestionImages(){",
+                '    document.querySelectorAll("img").forEach(function(img){',
+                "      if (!isZoomableImg(img)) return;",
+                '      if (!img.complete) { img.addEventListener("load", decorateQuestionImages, { once: true }); }',
+                '      img.style.cursor = "zoom-in";',
+                '      img.setAttribute("data-zoomable", "true");',
+                '      if (!img.nextElementSibling || !img.nextElementSibling.classList.contains("img-zoom-hint")){',
+                '        var hint = document.createElement("div");',
+                '        hint.className = "img-zoom-hint";',
+                '        hint.textContent = "🔍 Ketuk gambarnya : perbesar";',
+                '        hint.style.cssText = "font-size:12px;color:#0ea5e9;margin:4px 0 8px 0;font-weight:700;cursor:pointer;display:inline-block;";',
+                '        hint.addEventListener("click", function(ev){ ev.stopPropagation(); openZoom(img.src, img.alt); });',
+                "        img.parentNode.insertBefore(hint, img.nextSibling);",
+                "      }",
+                "    });",
+                "  }",
+                '  document.addEventListener("click", function(e){',
+                '    var img = e.target.closest ? e.target.closest("img") : null;',
+                '    if (isZoomableImg(img)){',
+                "      e.preventDefault(); e.stopPropagation();",
+                "      openZoom(img.src, img.alt);",
+                "    }",
+                "  });",
+                '  document.getElementById("zoomInBtn").onclick = function(){ scale = Math.min(4, +(scale + 0.5).toFixed(2)); applyTransform(); };',
+                '  document.getElementById("zoomOutBtn").onclick = function(){ scale = Math.max(1, +(scale - 0.5).toFixed(2)); if (scale === 1){ tx = 0; ty = 0; } applyTransform(); };',
+                '  document.getElementById("zoomResetBtn").onclick = resetZoom;',
+                '  document.getElementById("closeZoomBtn").onclick = closeZoom;',
+                '  modal.addEventListener("click", function(e){ if (e.target === modal || e.target === viewport) closeZoom(); });',
+                '  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.style.display === "flex") closeZoom(); });',
+                '  viewport.addEventListener("wheel", function(e){',
+                "    e.preventDefault();",
+                "    var delta = e.deltaY < 0 ? 0.25 : -0.25;",
+                "    scale = Math.min(4, Math.max(1, +(scale + delta).toFixed(2)));",
+                "    if (scale === 1){ tx = 0; ty = 0; }",
+                "    applyTransform();",
+                "  }, { passive: false });",
+                '  viewport.addEventListener("touchstart", function(e){',
+                "    if (e.touches.length === 2){",
+                "      startDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);",
+                "      startScale = scale;",
+                "    } else if (e.touches.length === 1){",
+                "      var now = Date.now();",
+                "      if (now - lastTap < 280){",
+                "        if (scale > 1) resetZoom(); else { scale = 2.2; applyTransform(); }",
+                "      }",
+                "      lastTap = now;",
+                "      if (scale > 1){ dragging = true; startX = e.touches[0].clientX - tx; startY = e.touches[0].clientY - ty; }",
+                "    }",
+                "  }, { passive: true });",
+                '  viewport.addEventListener("touchmove", function(e){',
+                "    if (e.touches.length === 2 && startDist > 0){",
+                "      e.preventDefault();",
+                "      var dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);",
+                "      scale = Math.min(4, Math.max(1, +(startScale * (dist / startDist)).toFixed(2)));",
+                "      if (scale === 1){ tx = 0; ty = 0; }",
+                "      applyTransform();",
+                "    } else if (e.touches.length === 1 && dragging && scale > 1){",
+                "      e.preventDefault();",
+                "      tx = e.touches[0].clientX - startX;",
+                "      ty = e.touches[0].clientY - startY;",
+                "      applyTransform();",
+                "    }",
+                "  }, { passive: false });",
+                '  viewport.addEventListener("touchend", function(){ dragging = false; startDist = 0; });',
+                '  window.addEventListener("load", decorateQuestionImages);',
+                '  document.addEventListener("DOMContentLoaded", decorateQuestionImages);',
+                "  setTimeout(decorateQuestionImages, 400);",
+                "  if (window.MutationObserver && document.body){",
+                "    new MutationObserver(function(){ decorateQuestionImages(); }).observe(document.body, { childList: true, subtree: true });",
+                "  }",
+                "})();",
+                `</${"script"}>`,
+                "--- AKHIR KODE MODAL ZOOM GAMBAR ---"
+              ]
+            : []),
           "- Bentuklah menjadi aplikasi web kuis interaktif latihan online yang sudah memiliki pencocokan jawaban dan penjelasan/pembahasan.",
           "- Cek ulang semua kunci jawaban sebelum menampilkan hasil agar tidak ada kunci yang keliru atau dikritik siswa sebagai jawaban ngawur.",
           ...(autoJsonLd || autoMetaTags || googlebotCrawlable || seoSnippets || publishBaseUrl
@@ -3154,7 +3374,22 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
               ]
             : []),
           "",
-          `FORMAT & ARSITEKTUR KELUARAN: ${formatOutput}.`
+          `FORMAT & ARSITEKTUR KELUARAN: ${formatOutput}.`,
+          ...(ghRawImages || imgZoomModal
+            ? (() => {
+                const { cleanSlug, forcedHtmlFilename } = getGhRawParts({
+                  ghUser,
+                  ghRepo,
+                  ghBranch,
+                  ghSubfolder,
+                  ghFolderSlug,
+                  ghImgExt
+                });
+                return [
+                  `NAMA FILE HASIL KERJA WAJIB (FORCED): Simpan / beri nama file HTML hasil kerjamu PERSIS "${forcedHtmlFilename}" (sesuai isian "Subfolder Nama File (Tanpa Ekstensi)" "${cleanSlug}" diakhiri ekstensi .html — JANGAN menggunakan nama file lain atau langsung menamainya index.html, karena perubahan menjadi index.html di dalam subfolder "${cleanSlug}/" dilakukan oleh pengguna saat mengunggah ke GitHub).`
+                ];
+              })()
+            : [])
         ].join("\n");
       }
 
@@ -3223,6 +3458,12 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
       const OLD_DEFAULT_TIMER_STANDAR = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
       const DEFAULT_SHOPEE_AFFILIATE_URL = "https://s.shopee.co.id/9V3UsVX00O";
       const DEFAULT_ASSET_DOMAIN_PATH = "/assets/";
+      const DEFAULT_GH_USER = "latihanonline";
+      const DEFAULT_GH_REPO = "kelas6";
+      const DEFAULT_GH_BRANCH = "refs/heads/main";
+      const DEFAULT_GH_SUBFOLDER = "TRYOUT-TKA-SD/2027/IPAS";
+      const DEFAULT_GH_FOLDER_SLUG = "SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203";
+      const DEFAULT_GH_IMG_EXT = "png";
       const DEFAULT_PUBLISH_BASE_URL = "https://latihanonline.github.io/";
       const DEFAULT_SEO_SNIPPETS = [
         "<!-- Google Tag Manager -->",
@@ -3320,9 +3561,51 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         syncBatchOptionsUI(savedBatchStep);
       }
 
+      function getGhRawParts(custom) {
+        const trimEdgeSlashes = (val) => String(val || "").trim().replace(/^\/+|\/+$/g, "");
+        const u = trimEdgeSlashes(custom ? custom.ghUser : document.getElementById("inpGhUser").value) || DEFAULT_GH_USER;
+        const r = trimEdgeSlashes(custom ? custom.ghRepo : document.getElementById("inpGhRepo").value) || DEFAULT_GH_REPO;
+        const b = trimEdgeSlashes(custom ? custom.ghBranch : document.getElementById("inpGhBranch").value) || DEFAULT_GH_BRANCH;
+        const sub = trimEdgeSlashes(custom ? custom.ghSubfolder : document.getElementById("inpGhSubfolder").value);
+        const slugRaw = trimEdgeSlashes(custom ? custom.ghFolderSlug : document.getElementById("inpGhFolderSlug").value) || DEFAULT_GH_FOLDER_SLUG;
+        const slug = slugRaw.replace(/\.html?$/i, "") || DEFAULT_GH_FOLDER_SLUG;
+        const extRaw = String(custom ? custom.ghImgExt : document.getElementById("inpGhImgExt").value || "").trim().replace(/^\.+/, "");
+        const cleanExt = extRaw || DEFAULT_GH_IMG_EXT;
+        const segments = [u, r, b, sub, slug].filter(Boolean);
+        return {
+          baseUrl: `https://raw.githubusercontent.com/${segments.join("/")}`,
+          cleanExt,
+          cleanSlug: slug,
+          forcedHtmlFilename: `${slug}.html`
+        };
+      }
+
+      function updateGhRawUrlPreview() {
+        const previewEl = document.getElementById("ghRawUrlPreview");
+        if (!previewEl) return;
+        const { baseUrl, cleanExt, forcedHtmlFilename } = getGhRawParts();
+        const sampleUrl = `${baseUrl}/1.${cleanExt}`;
+        previewEl.innerHTML = "";
+        const lbl = document.createElement("strong");
+        lbl.textContent = "Preview URL Soal No. 1: ";
+        const codeEl = document.createElement("code");
+        codeEl.textContent = sampleUrl;
+        const brEl = document.createElement("br");
+        const lblFile = document.createElement("strong");
+        lblFile.textContent = "Nama File Output HTML Wajib (Forced): ";
+        const codeFile = document.createElement("code");
+        codeFile.textContent = forcedHtmlFilename;
+        previewEl.appendChild(lbl);
+        previewEl.appendChild(codeEl);
+        previewEl.appendChild(brEl);
+        previewEl.appendChild(lblFile);
+        previewEl.appendChild(codeFile);
+      }
+
       function updatePromptOutput() {
         autoResizeAllTextareas();
         syncAllClearButtons();
+        updateGhRawUrlPreview();
         document.getElementById("promptOutputBox").textContent = buildPromptText();
         if (!isRestoringFormState) {
           saveFormStateToStorage();
@@ -3619,6 +3902,11 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             if (pubBaseVal) seoNotes.push(`Target: ${pubBaseVal}`);
             if (document.getElementById("inpSeoSnippets").value.trim() !== "") seoNotes.push("Snippet GTM/GA/AdSense/GSC");
             if (document.getElementById("chkSvgMitigasiStrict").checked) seoNotes.push("Mitigasi SVG + Aset Lokal");
+            if (document.getElementById("chkGhRawImages").checked) seoNotes.push("Gambar GitHub Raw (N.png)");
+            if (document.getElementById("chkImgZoomModal").checked) seoNotes.push("Modal Zoom Gambar");
+            if (document.getElementById("chkGhRawImages").checked || document.getElementById("chkImgZoomModal").checked) {
+              seoNotes.push(`Nama File Wajib: ${getGhRawParts().forcedHtmlFilename}`);
+            }
             if (document.getElementById("chkObfuscateQuestions").checked) {
               const scopeTxt =
                 document.getElementById("selObfuscateScope").value === "with_stem_stimulus"
@@ -3811,6 +4099,14 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";
           document.getElementById("chkSvgMitigasiStrict").checked = true;
           document.getElementById("inpAssetDomainPath").value = DEFAULT_ASSET_DOMAIN_PATH;
+          document.getElementById("chkGhRawImages").checked = true;
+          document.getElementById("inpGhUser").value = DEFAULT_GH_USER;
+          document.getElementById("inpGhRepo").value = DEFAULT_GH_REPO;
+          document.getElementById("inpGhBranch").value = DEFAULT_GH_BRANCH;
+          document.getElementById("inpGhSubfolder").value = DEFAULT_GH_SUBFOLDER;
+          document.getElementById("inpGhFolderSlug").value = DEFAULT_GH_FOLDER_SLUG;
+          document.getElementById("inpGhImgExt").value = DEFAULT_GH_IMG_EXT;
+          document.getElementById("chkImgZoomModal").checked = true;
           document.getElementById("chkAutoJsonLd").checked = true;
           document.getElementById("chkAutoMetaTags").checked = true;
           document.getElementById("chkGooglebotCrawlable").checked = true;
